@@ -1,0 +1,54 @@
+name: PrivacyDisplayApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  PrivacyDisplayApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: PrivacyDisplayApp
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+      - path: Shared
+    info:
+      path: PrivacyDisplayApp/Info.plist
+    entitlements:
+      path: PrivacyDisplayApp/PrivacyDisplayApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.privacydisplay
+        INFOPLIST_FILE: PrivacyDisplayApp/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGN_ENTITLEMENTS: PrivacyDisplayApp/PrivacyDisplayApp.entitlements
+    dependencies:
+      - target: PrivacyDisplayWidget
+  PrivacyDisplayWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PrivacyDisplayWidget
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+      - path: Shared
+    info:
+      path: PrivacyDisplayWidget/Info.plist
+    entitlements:
+      path: PrivacyDisplayWidget/PrivacyDisplayWidget.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.privacydisplay.widget
+        INFOPLIST_FILE: PrivacyDisplayWidget/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGN_ENTITLEMENTS: PrivacyDisplayWidget/PrivacyDisplayWidget.entitlements
+        SKIP_INSTALL: "YES"
