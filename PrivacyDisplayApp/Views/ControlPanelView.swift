@@ -249,7 +249,7 @@ struct ControlPanelView: View {
                                 systemImage: viewModel.isExtraPersonActive ? "exclamationmark.triangle.fill" : "camera.viewfinder"
                             )
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(viewModel.isExtraPersonActive ? .red : .secondary)
+                            .foregroundStyle(viewModel.isExtraPersonActive ? Color.red : Color.secondary)
                             Spacer()
                         }
 

@@ -105,7 +105,7 @@ private struct StatusBadge: View {
             !isEnabled ? Color(uiColor: .tertiarySystemFill) : (isAlert ? Color.red.opacity(0.16) : Color.green.opacity(0.15)),
             in: Capsule()
         )
-        .foregroundStyle(!isEnabled ? .secondary : (isAlert ? .red : .green))
+        .foregroundStyle(!isEnabled ? Color.secondary : (isAlert ? Color.red : Color.green))
     }
 }
 

@@ -34,7 +34,7 @@ struct OrientationPickerGrid: View {
                         isSelected ? Color.indigo : Color(uiColor: .tertiarySystemFill),
                         in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                     )
-                    .foregroundStyle(isSelected ? .white : .primary)
+                    .foregroundStyle(isSelected ? Color.white : Color.primary)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .strokeBorder(isSelected ? Color.indigo.opacity(0.6) : .clear, lineWidth: 1)

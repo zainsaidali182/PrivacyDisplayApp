@@ -93,7 +93,7 @@ struct WorkspaceView: View {
                         showQuickSheet = true
                     } label: {
                         Image(systemName: viewModel.config.isEnabled ? "eye.slash.fill" : "eye.fill")
-                            .foregroundStyle(viewModel.config.isEnabled ? .indigo : .secondary)
+                            .foregroundStyle(viewModel.config.isEnabled ? Color.indigo : Color.secondary)
                     }
                     .accessibilityLabel("Quick Privacy Controls")
                 }
